@@ -25,5 +25,4 @@ CharLS has been shown to work on windows (64/32/xp/vista), linux (64/32 bit), In
 CharLS API (see [ApiDocumentation])consists of a handfull of functions you can call with C (not C++) linkage. This will be straigtforward to use from any C/C++ compiler. From other languages, you should read how the code can interop with code written in other languages. From VB, C# you'd be required to retype the structs passed into the API's in terms of those languages, and define function prototypes. From Java, I would suggest to use JNI. You should be able to build CharLS and the JNI glue code into the same shared library. 
 
 #  Building CharLS
-
-
+[[Building instructions|Building CharLS]]
