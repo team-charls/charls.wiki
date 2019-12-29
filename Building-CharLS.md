@@ -51,9 +51,9 @@ Newer versions of Visual Studio can also open directly the CMakeLists.txt build 
 
 ### macOS (Xcode)
 
-The provided CMake CMakeLists.txt build script files can also be used to create a XCode project file,
+The provided CMake CMakeLists.txt build script files can also be used to create a Xcode project file,
 allowing CharLS to be build inside the Xcode IDE.
-The following steps will create a Xcode project file and open it in Xcode:
+The following steps will create a Xcode project file and open it in Xcode:  
     - cd into the root directory of your cloned charls directory  
     - ```mkdir build```  
     - ```cd build```  
