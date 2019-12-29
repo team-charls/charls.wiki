@@ -1,49 +1,50 @@
 # Introduction
-The most practical way to use CharLS is to use the source distribution and build it yourself. This ensures that the library matches your C++ compiler and environment.
 
-# Linux and other platforms
+The most practical way to use CharLS is to use the source distribution and build it yourself. This ensures that the library matches your C++ compiler and environment. Released versions of CharLS are available as ports in the C++ vcpkg manager.  
+The next sections will explain how to build CharLS from its Git repository. These sections assume that the reader has a basic understanding how
+to build C++ software libraries.
 
-## Required Tools
+## General
 
-**Git**
-CharLS is maintained in a Git repository. Git is supported on almost all platforms. Git clients can be downloaded from <http://git-scm.com>
+### Required Tools
 
-**CMake**
-CharLS ships with a CMakeLists.txt file that can be used with CMake. Many Linux distributions have CMake by default installed. CMake can also be downloaded from <http://www.cmake.org/>
+**Git**  
+CharLS is maintained in a Git repository hosted on Github. Released versions can be downloaded as a zip or tar.gz file. Unreleased version can be retrieved as git repository. A git client can be downloaded from <http://git-scm.com>
 
-**C++ Compiler**
-To build CharLS 2.0 a C++ 14 compatible compiler is required (CharLS 1.x can be build with C++ 03). If a C++ compiler is installed CMake is capable to find it.
+**CMake**  
+CharLS ships with a CMakeLists.txt files that can be used with CMake. CMake is a cross platform meta build tool that can generate native build scripts.
+CMake can be downloaded from <http://www.cmake.org/>
 
-## Build Steps
-Steps
-1. Clone the Git repository to your own system.
+**C++ Compiler**  
+To build CharLS 2.x a C++ 14 compatible compiler is required (CharLS 1.x can be build with C++03).
+If a C++ compiler is installed correctly on your system CMake will be able to find it.
+
+## General Build Steps
+
+1. Clone the CharLS Git repository to your own system.
 
 1. CMake can be used to build in-source and out-of-source. The recommendation is to build CharLS out-of-source:
 
-1. To build the “debug” version, use:
-    2. cd into the root directory of your charls git repository
-    2. mkdir debug
-    2. cd debug
-    2. {"cmake -DCMAKE_BUILD_TYPE=Debug .."}
-    2. make
-1. To build the “release” version, use: 
-    2. cd into the root directory of your charls git repository
-    2. mkdir release
-    2. cd release
-    2. {"cmake -DCMAKE_BUILD_TYPE=Release .."}
-    2. make
+1. To build the “debug” version, use the following steps:
+    - cd into the root directory of your cloned charls directory
+    - ```mkdir debug```
+    - ```cd debug```
+    - ```cmake -DCMAKE_BUILD_TYPE=Debug ..``` (static library) or
+    - ```cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=On ..``` (shared library)
+    - ```make``` (or ```ninja``` on Windows)
 
+1. To build the “release” version, use the following steps:
+    - cd into the root directory of your cloned charls directory
+    - ```mkdir release```
+    - ```cd release```
+    - ```cmake -DCMAKE_BUILD_TYPE=Release ..``` (static library) or
+    - ```cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=On ..``` (shared library)
+    - make (or ninja on Windows)
 
-# Windows
-## Required tools
+**Note 1:** On Windows pass -G ninja to the cmake command line to force
+the creation of ninja make files. The default on the Windows platform is to generate Visual Studio project files.
 
-**Git**
-CharLS is maintained in a Git repository. Git is supported on almost all platforms. Git clients can be downloaded from <http://git-scm.com>. The latest Visual Studio version have Git support build in.
+### Windows (Visual Studio)
 
-**C++ Compiler"**
-Visual Studio 2015. Visual Studio Community 2015 is a free version that can be downloaded from Microsoft.
-
-**NUnit**
-NUnit (if you want to build the .NET unittest project for the .NET interface project) can be downloaded from <http://www.nunit.org/>
-
-CharLS ships with a solution file for Visual Studio 2015. By default the solution file targets the C++ compiler and the .NET version that ships with that specific Visual Studio versions. Loading the solution and batch building it will build all versions (32 bit, 64 bit, Debug, Release and Checked). Checked is a special version that has static analysis enabled. Not all Visual Studio versions ships however with these static analysis tools.
+CharLS comes also with a Visual Studio 2019 solution. Instead of using CMake, MSBuild or the Visual Studio 2019 IDE can be used to build Charls. This solution will also build the .NET interop assembly to use CharLS from a .NET application.
+Newer versions of Visual Studio can also open directly the CMakeLists.txt build script.
