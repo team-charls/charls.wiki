@@ -1,5 +1,3 @@
-# Introduction of CharLS
-
 ## What is the purpose of CharLS
 
 CharLS is a codec library that can be used to build applications that can handle JPEG-LS compliant images. In the application you are writing you can call the CharLS codec and pass it images (sometimes called raster bitmaps), to have them encoded to JPEG-LS, or JPEG-LS streams, which CharLS will decode to images.
@@ -25,7 +23,7 @@ The biggest drawback of the JPEG-LS format is that it has so far not been widely
 
 ## How complete is CharLS?
 
-CharLS is a conforming ISO/IEC 14495-1:1999 implementation, with some exceptions that have little or no impact of real-world usage. All exceptions are listed in the README.md
+CharLS is a conforming ISO/IEC 14495-1:1999 implementation, with some exceptions that have little or no impact in real-world usage. All exceptions are listed in the README.md
 
 ## Extras beyond the standard
 
@@ -41,5 +39,5 @@ CharLS API consists of a handful of functions you can call with C linkage or wit
 
 ## Other chapters
 
-[[Building instructions|Building CharLS]]
+[[Building instructions|Building CharLS]]  
 [[How to use the API|How-to-use-the-API]]

@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 The most practical way to use CharLS is to use the source distribution and build it yourself. This ensures that the library matches your C++ compiler and environment. Released versions of CharLS are available as ports in the C++ vcpkg manager.  
 The next sections will explain how to build CharLS from its Git repository. These sections assume that the reader has a basic understanding how
@@ -48,3 +48,14 @@ the creation of ninja make files. The default on the Windows platform is to gene
 
 CharLS comes also with a Visual Studio 2019 solution. Instead of using CMake, MSBuild or the Visual Studio 2019 IDE can be used to build Charls. This solution will also build the .NET interop assembly to use CharLS from a .NET application.
 Newer versions of Visual Studio can also open directly the CMakeLists.txt build script.
+
+### macOS (Xcode)
+
+The provided CMake CMakeLists.txt build script files can also be used to create a XCode project file,
+allowing CharLS to be build inside the Xcode IDE.
+The following steps will create a Xcode project file and open it in Xcode:
+    - cd into the root directory of your cloned charls directory  
+    - ```mkdir build```  
+    - ```cd build```  
+    - ```cmake -G Xcode ..```  
+    - ```open charls.xcodeproj/```

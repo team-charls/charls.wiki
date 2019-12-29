@@ -1,5 +1,3 @@
-# How to use the API
-
 ## Introduction
 
 The original version of CharLS came with an API that required to setup the decoding and encoding process by using a C struct called
