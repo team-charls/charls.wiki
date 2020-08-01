@@ -31,22 +31,32 @@ with the Microsoft XML Documentation format. Depending on the used C++ IDE, this
 
 ## Pixel data input and output format
 
-CharLS expects a different input format depending on the selected interleave mode and will use
-a different output format depending how the JPEG-LS encoded data is stored.
+### Single component image (monochrome)
+
+CharLS can process and can generate native pixel data that uses padding to align the start of a line on a specific address boundary (for example a 32 bit boundary).
+This information can be provided with the stride parameter. A stride of 0 can be used to indicate that no padding for the alignment is needed.
+
+### Multi component image (typical RGB color)
+
+Besides the alignment option, CharLS expects a different input format depending on the selected interleave mode and will generate
+a different output format depending how the JPEG-LS encoded data is stored in the bit-stream.
 A different format is needed as the image is encoded / decoded per line in a forward only process.
 For monochrome images this format requirement is not important as only 1 component is encoded, but
 for multi-component images like color images it is crucial to handle the difference.
 
 The expected format for a RGB image is for example:
 
-|interleave mode | format |
-|-|-|
-|none|RRRRGGGGBBBB|
-|line|RGBRGBRGBRGB|
-|sample|RGBRGBRGBRGB|
+|interleave mode | native format | encoded format |
+|-|-|-|
+|none|by plane: RRRRGGGGBBBB|scan 1:rrr, scan 2:ggg, scan 3: bbb|
+|line|by pixel: RGBRGBRGBRGB|scan 1: rrrgggbbb|
+|sample|by pixel: RGBRGBRGBRGB|scan 1: rgbrgbrgb|
 
-Many viewing pipelines can only handle the "sample" format and a post processing step may be needed
-to transform the output to this format.
+Note that line and sample use the same native format. Many viewing pipelines
+can only handle the "by pixel" format and a pre/post processing step may be
+needed to transform the native input/output format to the "by plane" format to
+encode in the interleave mode "none". The includes samples demonstrate these steps.
+The interleave mode is in general faster to encode/decode and provides a better compression ratio.
 
 ### Bit sizes
 
