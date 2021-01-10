@@ -32,10 +32,10 @@ CharLS is a conforming ISO/IEC 14495-1:1999 implementation, with some exceptions
 standalone (not embedded in another container) JPEG-LS images. Important information like the color space and
 the meaning of the components can be stored in the SPIFF header. 
 
-## What platforms does CharLS run on
+## Which platforms are supported
 
-CharLS has been shown to work on Microsoft Windows (64/32 bit), Linux (64/32 bit) and macOS (Intel based). Not all changesets are tested on all of these platforms. You need a C++14 compiler to compile CharLS.
-CharLS API consists of a handful of functions you can call with C linkage or with the C++ adapter classes. This will be straightforward to use from any C99/C++14 compiler. From other languages, you should read how the code can interop with code that provides a C interface. For .NET applications the CharLS provided .NET adapter can be used.
+CharLS works on Microsoft Windows (64/32 bit), Linux (64/32 bit) and macOS. You need a C++14 compiler to compile CharLS.
+CharLS API consists of a handful of functions you can call with C linkage or with the C++ adapter classes. This will be straightforward to use from any C99/C++14 compiler. From other languages, you should read how the code can interop with code that provides a C interface. For .NET applications a .NET adapter can found in the [charls-native-dotnet repository](https://github.com/team-charls/charls-native-dotnet).
 
 ## Other chapters
 
