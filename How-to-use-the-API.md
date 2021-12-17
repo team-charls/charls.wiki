@@ -10,25 +10,25 @@ These C++ classes are header-only classes and will call into the C API functions
 - JpegLsDecode
 
 are still present and will be maintained until the next major (breaking) release.
-New projects should to use the new API, the old functions are marked with [[deprecated]]
+New projects should use the new API, the old functions are marked with [[deprecated]]
 
 ### Samples
 
 The CharLS source code package comes with two samples. A sample written in C and a sample written C++14.
-These samples demonstrate how to encode a 24 bit RGB Windows Bitmap file (.bmp) to a standalone JPEG-LS encoded file (.jls).
+These samples demonstrate how to encode a 24-bit RGB Windows Bitmap file (.bmp) to a standalone JPEG-LS encoded file (.jls).
 
 ### Interface file
 
-The header file that need to be included is always charls.h. All public API functions are documented
-with the Microsoft XML documentation format. Depending on the used IDE, this API documentation is automatically
+The header file that needs to be included is always `charls.h`. All public API functions are documented
+with the _Microsoft XML documentation format_. Depending on the used IDE, this API documentation is automatically
 available as a tooltip.
 
 ## Pixel data input and output format
 
 ### Single component image (monochrome)
 
-CharLS can process and can generate native pixel data that uses padding to align the start of a line on a specific address boundary (for example a 32 bit boundary).
-This information can be provided with the stride parameter. A stride of 0 can be used to indicate that no padding for the alignment is needed.
+CharLS can process and can generate native pixel data that uses padding to align the start of a line on a specific address boundary (for example a 32-bit boundary).
+This information can be provided with the `stride` parameter. A stride of 0 can be used to indicate that no padding for the alignment is needed.
 
 ### Multi component image (typical RGB color)
 
@@ -49,8 +49,8 @@ The expected format for a RGB image is for example:
 Note that line and sample use the same native format. Many viewing pipelines
 can only handle the "by pixel" format and a pre/post processing step may be
 needed to transform the native input/output format to the "by plane" format to
-encode it in the interleave mode "none". The includes samples demonstrate this step.
-The interleave mode "none" is in general faster to encode/decode and provides a better compression ratio.
+encode it in the interleave mode "none". The included samples demonstrate this step.
+The interleave mode `"none"` is in general faster to encode/decode and provides a better compression ratio.
 
 ### Bit sizes
 
@@ -86,7 +86,7 @@ std::vector<uint8_t> decode_simple_8bit_monochrome(const std::vector<uint8_t>& s
 ~~~
 
 Decoding JPEG-LS images for which the format is already known is relatively easy. It is more complex to decode
-unknown JPEG-LS images. In such cases a jpegls_decoder instance can be constructed.
+unknown JPEG-LS images. In such cases a `jpegls_decoder` instance can be constructed.
 
 ~~~cpp
 #include <charls/charls.h>
@@ -112,7 +112,7 @@ std::vector<uint8_t> decode_advanced(const std::vector<uint8_t>& source)
 
 ## Encoding with the C++ API
 
-Encoding lossless monochrome images or color images with the interleave mode "none" to a STL vector container
+Encoding lossless monochrome images or color images with the interleave mode `"none"` to a STL vector container
 can be done with the static template function encode. This function creates a STL container with the encoded JPEG-LS data that can be saved to a file.
 
 ~~~cpp
@@ -129,7 +129,7 @@ std::vector<uint8_t> encode_simple_8bit_monochrome(const std::vector<uint8_t>& s
 }
 ~~~
 
-For more advances options and to create standalone .jls files, the pattern is to create an jpegls_encoder instance, configure it and call encode on the encoder instance.
+For more advanced options and to create standalone `.jls` files, the pattern is to create an `jpegls_encoder` instance, configure it and call `encode` on the encoder instance.
 
 ~~~cpp
 #include <charls/charls.h>
