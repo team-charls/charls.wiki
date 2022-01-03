@@ -46,8 +46,11 @@ the creation of ninja make files. The default on the Windows platform is to gene
 
 ### Windows (Visual Studio)
 
-CharLS comes also with a Visual Studio 2019 solution. Instead of using CMake, MSBuild or the Visual Studio 2019 IDE can be used to build Charls. This solution will also build the .NET interop assembly to use CharLS from a .NET application.
-Newer versions of Visual Studio can also open directly the CMakeLists.txt build script.
+CharLS comes also with a Visual Studio 2019\2022 solution. Instead of using CMake, MSBuild or the Visual Studio 2019 IDE can be used to build Charls. 
+Newer versions of Visual Studio can also open directly the CMakeLists.txt build script.  
+GCC for Windows (MinGW) can also be used to build CharLS, for example:
+ - ```cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=On -G "MinGW Makefiles" ..```
+ - ```make```
 
 ### macOS (Xcode)
 
