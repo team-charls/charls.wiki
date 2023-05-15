@@ -1,23 +1,23 @@
 ## Introduction
 
-The most practical way to use CharLS is to use the source distribution and build it yourself. This ensures that the library matches your C++ compiler and environment. Released versions of CharLS are available as ports in the C++ vcpkg manager.  
-The next sections will explain how to build CharLS from its Git repository. These sections assume that the reader has a basic understanding how
-to build C++ software libraries.
+The most practical way to use CharLS is to use the source distribution and build it yourself. This ensures that the library matches your C++ compiler and environment. This can be done from the git repository or the released versions of CharLS in the C++ package managers vcpkg or Conan.  
+The next sections will explain how to build CharLS from its git repository. These sections assume that the reader has a basic understanding how to build C++ software libraries.
 
 ## General
 
 ### Required Tools
 
 **Git**  
-CharLS is maintained in a Git repository hosted on Github. Released versions can be downloaded as a zip or tar.gz file. Unreleased version can be retrieved as git repository. A git client can be downloaded from <http://git-scm.com>
+CharLS is maintained in a git repository hosted on Github. Released versions can be downloaded as a zip or tar.gz file. Unreleased version can be retrieved as a git repository. A git client can be downloaded from <http://git-scm.com> or installed with your prefered package manager.
 
 **CMake**  
 CharLS ships with a CMakeLists.txt files that can be used with CMake. CMake is a cross platform meta build tool that can generate native build scripts.
-CMake can be downloaded from <http://www.cmake.org/>
+CMake can be downloaded from <http://www.cmake.org/> or installed with your prefered package manager. CMake also requires
+an build tool like Ninja, msbuild or make that also needs to be installed.
 
 **C++ Compiler**  
-To build CharLS 2.x a C++ 14 compatible compiler is required (CharLS 1.x can be build with C++03).
-If a C++ compiler is installed correctly on your system CMake will be able to find it.
+To build CharLS 3.x a C++ 17 compatible compiler is required (Charls 2.x can be build with C++14 and CharLS 1.x can be build with C++03).
+If a C++ compiler is installed correctly on your system CMake will be able to locate it.
 
 ## General Build Steps
 
@@ -31,7 +31,7 @@ If a C++ compiler is installed correctly on your system CMake will be able to fi
     - ```cd debug```
     - ```cmake -DCMAKE_BUILD_TYPE=Debug ..``` (static library) or
     - ```cmake -DCMAKE_BUILD_TYPE=Debug -DBUILD_SHARED_LIBS=On ..``` (shared library)
-    - ```make``` (or ```ninja``` on Windows)
+    - ```cmake --build .```
 
 1. To build the “release” version, use the following steps:
     - cd into the root directory of your cloned charls directory
@@ -39,20 +39,21 @@ If a C++ compiler is installed correctly on your system CMake will be able to fi
     - ```cd release```
     - ```cmake -DCMAKE_BUILD_TYPE=Release ..``` (static library) or
     - ```cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=On ..``` (shared library)
-    - make (or ninja on Windows)
+      ```cmake --build .```
 
-**Note 1:** On Windows pass -G ninja to the cmake command line to force
+**Note 1:** On Windows pass -G Ninja to the cmake command line to force
 the creation of ninja make files. The default on the Windows platform is to generate Visual Studio project files.
 
 ### Windows (Visual Studio)
 
-CharLS comes also with a Visual Studio 2019\2022 solution. Instead of using CMake, MSBuild or the Visual Studio 2019 IDE can be used to build Charls. 
+CharLS comes also with a Visual Studio 2019\2022 solution. Instead of using CMake, MSBuild or the Visual Studio 2022 IDE can be used to build Charls.
 Newer versions of Visual Studio can also open directly the CMakeLists.txt build script.
 
-### Windows (MinGW)
+### Windows (MinGW \ MSYS2)
+
 GCC for Windows (MinGW) can be used to build CharLS, for example:
- - ```cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=On -G "MinGW Makefiles" ..```
- - ```make```
+     - ```cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=On -G "MinGW Makefiles" ..```
+     - ```make```
 
 ### macOS (Xcode)
 

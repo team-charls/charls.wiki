@@ -3,18 +3,9 @@
 CharLS comes with a C API as the primary ABI and 2 C++ classes for encoding and decoding.
 These C++ classes are header-only classes and will call into the C API functions.
 
-***Note:*** The legacy 1.x\2.0 structs and C API functions:  
-
-- JpegLsEncode
-- JpegLsReadHeader
-- JpegLsDecode
-
-are still present and will be maintained until the next major (breaking) release.
-New projects should use the new API, the old functions are marked with [[deprecated]]
-
 ### Samples
 
-The CharLS source code package comes with two samples. A sample written in C and a sample written C++14.
+The CharLS source code package comes with two samples. A sample written in C17 and a sample written C++17.
 These samples demonstrate how to encode a 24-bit RGB Windows Bitmap file (.bmp) to a standalone JPEG-LS encoded file (.jls).
 
 ### Interface file
@@ -71,15 +62,13 @@ but it usages follows the same patterns.
 #include <vector>
 #include <tuple>
 
-std::vector<uint8_t> decode_simple_8bit_monochrome(const std::vector<uint8_t>& source)
+std::vector<std::byte> decode_simple_8_bit_monochrome(const std::vector<std::byte>& source)
 {
-    std::vector<uint8_t> destination;
+    std::vector<std::byte> destination;
 
-    charls::frame_info frame_info;
-    std::tie(frame_info, std::ignore) = charls::jpegls_decoder::decode(source, destination);
-
-    if (frame_info.component_count != 1 || frame_info.bits_per_sample != 8)
-        throw std::exception("Not a 8 bit monochrome image");
+    if (const auto [frame_info, _] = charls::jpegls_decoder::decode(source, destination);
+        frame_info.component_count != 1 || frame_info.bits_per_sample != 8)
+        throw std::runtime_error("Not a 8 bit monochrome image");
 
     return destination;
 }
@@ -92,7 +81,7 @@ unknown JPEG-LS images. In such cases a `jpegls_decoder` instance can be constru
 #include <charls/charls.h>
 #include <vector>
 
-std::vector<uint8_t> decode_advanced(const std::vector<uint8_t>& source)
+std::vector<std::byte> decode_advanced(const std::vector<std::byte>& source)
 {
     charls::jpegls_decoder decoder{source, true};
 
@@ -106,7 +95,7 @@ std::vector<uint8_t> decode_advanced(const std::vector<uint8_t>& source)
         // Handle near-lossless (lossy) images.
     }
 
-    return decoder.decode<std::vector<uint8_t>>();
+    return decoder.decode<std::vector<std::byte>>();
 }
 ~~~
 
@@ -119,13 +108,14 @@ can be done with the static template function encode. This function creates a ST
 #include <charls/charls.h>
 #include <vector>
 
-std::vector<uint8_t> encode_simple_8bit_monochrome(const std::vector<uint8_t>& source, uint32_t width, uint32_t height)
+std::vector<uint8_t> encode_simple_8_bit_monochrome(const std::vector<std::byte>& source,
+                                                    const uint32_t width,
+                                                    const uint32_t height)
 {
-    constexpr auto bits_per_sample = 8;
-    constexpr auto component_count = 1;
+    constexpr auto bits_per_sample{8};
+    constexpr auto component_count{1};
     return charls::jpegls_encoder::encode(source,
-                                          {width, height,
-                                          bits_per_sample, component_count});
+                                          {width, height, bits_per_sample, component_count});
 }
 ~~~
 
@@ -135,12 +125,15 @@ For more advanced options and to create standalone `.jls` files, the pattern is 
 #include <charls/charls.h>
 #include <vector>
 
-std::vector<uint8_t> encode_advanced_8bit_monochrome(const std::vector<uint8_t>& source, uint32_t width, uint32_t height)
+std::vector<std::byte> encode_advanced_8_bit_monochrome(const std::vector<std::byte>& source,
+                                                        const uint32_t width,
+                                                        const uint32_t height)
 {
     charls::jpegls_encoder encoder;
-    encoder.frame_info({width, height, 8, 1});
+    encoder.frame_info({width, height, 8, 1})
+           .encoding_options(encoding_options::include_version_number);
 
-    std::vector<uint8_t> destination(encoder.estimated_destination_size());
+    std::vector<std::byte> destination(encoder.estimated_destination_size());
     encoder.destination(destination);
 
     encoder.write_standard_spiff_header(charls::spiff_color_space::grayscale);

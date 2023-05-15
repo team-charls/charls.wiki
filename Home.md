@@ -30,12 +30,12 @@ CharLS is a conforming ISO/IEC 14495-1:1999 implementation, with some exceptions
 * CharLS supports three types of color transforms, identical to the transforms supported in the HP sample code. CharLS will read and write the same tags that the HP implementation uses to signal their use.
 * CharLS can read and write SPIFF headers. SPIFF headers are the officially ISO recommended headers when creating
 standalone (not embedded in another container) JPEG-LS images. Important information like the color space and
-the meaning of the components can be stored in the SPIFF header. 
+the meaning of the components can be stored in the SPIFF header.
 
 ## Which platforms are supported
 
-CharLS works on Microsoft Windows (64/32 bit), Linux (64/32 bit) and macOS. You need a C++14 compiler to compile CharLS.
-CharLS API consists of a handful of functions you can call with C linkage or with the C++ adapter classes. This will be straightforward to use from any C99/C++14 compiler. From other languages, you should read how the code can interop with code that provides a C interface. For .NET applications a .NET adapter can found in the [charls-native-dotnet repository](https://github.com/team-charls/charls-native-dotnet).
+CharLS works on Microsoft Windows (64/32 bit), Linux (64/32 bit) and macOS. You need a C++17 compiler to compile CharLS.
+CharLS API consists of a handful of functions you can call with C linkage or with the C++ adapter classes. This will be straightforward to use from any C17/C++17 compiler. From other languages, you should read how the code can interop with code that provides a C interface. For .NET applications a .NET adapter can found in the [charls-native-dotnet repository](https://github.com/team-charls/charls-native-dotnet).
 
 ## Other chapters
 
