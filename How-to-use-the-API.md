@@ -1,6 +1,6 @@
 ## Introduction
 
-CharLS comes with a C API as the primary ABI and 2 C++ classes for encoding and decoding.
+CharLS comes with a C API as its primary ABI and 2 C++ classes for encoding and decoding.
 These C++ classes are header-only classes and will call into the C API functions.
 
 ### Samples
@@ -10,16 +10,17 @@ These samples demonstrate how to encode a 24-bit RGB Windows Bitmap file (.bmp) 
 
 ### Interface file
 
-The header file that needs to be included is always `charls.h`. All public API functions are documented
-with the _Microsoft XML documentation format_. Depending on the used IDE, this API documentation is automatically
-available as a tooltip.
+The header file that needs to be included is `charls.hpp` for C++ applications and `charls.h` for C applications.
+All public API functions are documented with the _Microsoft XML documentation format_. Depending on the used IDE,
+this API documentation is automatically available as a tooltip.
 
 ## Pixel data input and output format
 
 ### Single component image (monochrome)
 
-CharLS can process and can generate native pixel data that uses padding to align the start of a line on a specific address boundary (for example a 32-bit boundary).
-This information can be provided with the `stride` parameter. A stride of 0 can be used to indicate that no padding for the alignment is needed.
+CharLS can process and can generate native pixel data that uses padding to align the start of a line
+on a specific address boundary (for example a 32-bit boundary). This information can be provided with
+the `stride` parameter. A stride of 0 can be used to indicate that no padding for the alignment is needed.
 
 ### Multi component image (typical RGB color)
 
@@ -58,7 +59,7 @@ but it usages follows the same patterns.
 ## Decoding with the C++ API
 
 ~~~cpp
-#include <charls/charls.h>
+#include <charls/charls.hpp>
 #include <vector>
 #include <tuple>
 
@@ -78,7 +79,7 @@ Decoding JPEG-LS images for which the format is already known is relatively easy
 unknown JPEG-LS images. In such cases a `jpegls_decoder` instance can be constructed.
 
 ~~~cpp
-#include <charls/charls.h>
+#include <charls/charls.hpp>
 #include <vector>
 
 std::vector<std::byte> decode_advanced(const std::vector<std::byte>& source)
@@ -105,12 +106,12 @@ Encoding lossless monochrome images or color images with the interleave mode `"n
 can be done with the static template function encode. This function creates a STL container with the encoded JPEG-LS data that can be saved to a file.
 
 ~~~cpp
-#include <charls/charls.h>
+#include <charls/charls.hpp>
 #include <vector>
 
-std::vector<uint8_t> encode_simple_8_bit_monochrome(const std::vector<std::byte>& source,
-                                                    const uint32_t width,
-                                                    const uint32_t height)
+std::vector<std::byte> encode_simple_8_bit_monochrome(const std::vector<std::byte>& source,
+                                                      const uint32_t width,
+                                                      const uint32_t height)
 {
     constexpr auto bits_per_sample{8};
     constexpr auto component_count{1};
@@ -119,10 +120,11 @@ std::vector<uint8_t> encode_simple_8_bit_monochrome(const std::vector<std::byte>
 }
 ~~~
 
-For more advanced options and to create standalone `.jls` files, the pattern is to create an `jpegls_encoder` instance, configure it and call `encode` on the encoder instance.
+For more advanced options and to create standalone `.jls` files, the pattern is to create
+an `jpegls_encoder` instance, configure it and call `encode` on the encoder instance.
 
 ~~~cpp
-#include <charls/charls.h>
+#include <charls/charls.hpp>
 #include <vector>
 
 std::vector<std::byte> encode_advanced_8_bit_monochrome(const std::vector<std::byte>& source,
