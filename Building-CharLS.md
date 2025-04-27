@@ -19,6 +19,9 @@ an build tool like Ninja, msbuild or make that also needs to be installed.
 To build CharLS 3.x a C++ 17 compatible compiler is required (Charls 2.x can be build with C++14 and CharLS 1.x can be build with C++03).
 If a C++ compiler is installed correctly on your system CMake will be able to locate it.
 
+**Clang-tidy (optional)**  
+Charls can be build with additional checking with clang-tidy. This option is off by default, but can be enabled (see notes).
+
 ## General Build Steps
 
 1. Clone the CharLS Git repository to your own system.
@@ -43,6 +46,8 @@ If a C++ compiler is installed correctly on your system CMake will be able to lo
 
 **Note 1:** On Windows pass -G Ninja to the cmake command line to force
 the creation of ninja make files. The default on the Windows platform is to generate Visual Studio project files.
+
+**Note 2:** Pass -DCHARLS_ENABLE_CLANG_TIDY=On to enable clang-tidy checking during the build.
 
 ### Windows (Visual Studio)
 
