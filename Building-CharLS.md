@@ -16,11 +16,15 @@ CMake can be downloaded from <http://www.cmake.org/> or installed with your pref
 an build tool like Ninja, msbuild or make that also needs to be installed.
 
 **C++ Compiler**  
-To build CharLS 3.x a C++ 17 compatible compiler is required (Charls 2.x can be build with C++14 and CharLS 1.x can be build with C++03).
+To build CharLS 3.x a C++ 17 compatible compiler is required. The README.MD file provides an overview of the supported C++ compilers.
 If a C++ compiler is installed correctly on your system CMake will be able to locate it.
 
 **Clang-tidy (optional)**  
 Charls can be build with additional checking with clang-tidy. This option is off by default, but can be enabled (see notes).
+
+**Emscripten (optional)**  
+CharLS can be build as a WebAssembly (WASM) module using Emscripten. The [Emscripten](https://emscripten.org/) website 
+provides instructions how to install Emscripten.
 
 ## General Build Steps
 
@@ -70,3 +74,15 @@ The following steps will create a Xcode project file and open it in Xcode:
     - ```cd build```  
     - ```cmake -G Xcode ..```  
     - ```open charls.xcodeproj/```
+
+### WebAssembly (Emscripten)
+
+Emscripten can be used on many platforms. These instructions assume that Emscripten is used on Linux for simplicity.
+1. To build the “release” version, use the following steps:
+    - cd into the root directory of your cloned charls directory
+    - ```mkdir release```
+    - ```cd release```
+    - ```emcmake cmake -DCMAKE_BUILD_TYPE=Release ..``` (32 bit WASM, recommended: beter performance)
+    - ```emcmake cmake -DCMAKE_BUILD_TYPE=Release -DMEMORY64 ..``` (64 bit WASM, use this option if needed for integration with other 64 bit WASM modules)
+    - ```cmake --build .```
+
