@@ -70,6 +70,49 @@ compiler back-end options: /d2
 
 - set(CMAKE_EXPORT_COMPILE_COMMANDS ON) allows to see which compiler settings are used
 
+### Inlining
+
+The design of CharLS depends strongly on inlining. The main decode/encode loop is in optimized build a single method. 
+To assist the compiler explicit inline hints are defined (FORCE_INLINE). FORCE_INLINE is needed when the compiler fails
+to see that a method is only used once and there will be no code increase by inlining it.
+
+#### Insights in inlining (MSVC)
+
+The following warnings can provide info about inlining:
+Warning C4710: function 'function' marked as inline not inlined
+Warning C4711: function 'function' selected for inline expansion
+Warning C4714: function 'function' marked as __forceinline not inlined
+
+/d2inlinestats
+
+/d2inlinelogfull:* : 
+This will give a full report of all inlined functions. Fragments of the report can be passed to AI for explainations
+In general:
+lines with - are not inlined, without - are inlined
+(small function) : function is trivially small, inlined uncoditionally by the size heuristic.
+(rejected): exceeded the inlined size/cost threshold.
+(has try): function has a try block. MSVC inliner won't inline functions with try/catch as it complicated unwind tables
+(not eligible, postdominated by noreturn call): function is marked with [[noreturn]]: doesn't make sense to inline these type of methods.
+(callgraph decision): inliner approved it based on call graph analysis: function is not small but inlines has benefits
+(optimized to trivial routine): after inlining the function body reduced to nothing.
+
+#### Insights in inlining (GCC)
+-fopt-info-inline-optimized    # successful inlines only
+-fopt-info-inline-missed       # rejected inlines only
+-fopt-info-inline              # both
+-fopt-info-all                 # everything (very verbose)
+-fopt-info-inline-missed-internals   # internal pass details
+-fdump-tree-einline              # early inliner decisions
+-fdump-ipa-inline                # IPA inliner decisions (LTCG equivalent)
+
+#### Insights in inlining (Clang)
+-Rpass=inline                  # successful inlines
+-Rpass-missed=inline           # rejected inlines
+-Rpass-analysis=inline         # why it was rejected
+-fsave-optimization-record          # produces a .opt.yaml file
+-fsave-optimization-record=bitstream # binary .opt.bitstream, faster/smaller
+python opt-viewer.py --output-dir html/ foo.opt.yaml (see https://llvm.org/docs/Remarks.html)
+
 ### References
 
 1) When a Microsecond Is an Eternity: High Performance Trading Systems in C++, CppCon 2017 presentation.
